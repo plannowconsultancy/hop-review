@@ -1,0 +1,167 @@
+
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:var(--font-sans);}
+  :root{--hop-orange:#E84E1B;--hop-yellow:#F5A623;--hop-green:#3DAA56;--hop-navy:#2B3D8A;--hop-orange-light:#FFF0E8;}
+  .wrap{max-width:480px;margin:0 auto;}
+  .header{background:#2F3C7E;border-radius:16px 16px 0 0;padding:16px 20px;display:flex;align-items:center;gap:14px;}
+  .header svg{width:80px;height:32px;flex-shrink:0;}
+  .header-text .title{font-size:15px;font-weight:500;color:#fff;}
+  .header-text .sub{font-size:11px;color:rgba(255,255,255,0.6);margin-top:3px;}
+  .body{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-top:none;border-radius:0 0 16px 16px;padding:20px;}
+  .section-label{font-size:11px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.6px;margin-bottom:8px;}
+  .pill-row{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;}
+  .pill{padding:6px 16px;border-radius:20px;border:0.5px solid var(--color-border-secondary);background:transparent;font-size:13px;color:var(--color-text-secondary);cursor:pointer;transition:all 0.15s;}
+  .pill.active{background:#2F3C7E;border-color:#2F3C7E;color:#fff;}
+  .lang-row{display:flex;gap:8px;margin-bottom:16px;}
+  .lang-pill{flex:1;padding:6px 8px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:transparent;font-size:12px;color:var(--color-text-secondary);cursor:pointer;transition:all 0.15s;text-align:center;}
+  .lang-pill.active{background:var(--hop-orange);border-color:var(--hop-orange);color:#fff;}
+  .stars-row{display:flex;gap:8px;margin-bottom:16px;}
+  .star{font-size:30px;cursor:pointer;opacity:0.18;transition:opacity 0.1s;line-height:1;user-select:none;color:var(--hop-yellow);}
+  .star.lit{opacity:1;}
+  .tags-grid{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px;}
+  .tag{padding:5px 12px;border-radius:20px;border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);font-size:12px;color:var(--color-text-secondary);cursor:pointer;transition:all 0.15s;}
+  .tag.active{background:var(--hop-orange-light);border-color:var(--hop-orange);color:#B03510;}
+  textarea{width:100%;min-height:64px;font-size:14px;color:var(--color-text-primary);background:var(--color-background-secondary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:10px 12px;resize:vertical;font-family:var(--font-sans);margin-bottom:16px;outline:none;}
+  textarea:focus{border-color:var(--hop-orange);}
+  .gen-btn{width:100%;padding:11px;background:var(--hop-orange);border:none;border-radius:var(--border-radius-md);color:#fff;font-size:14px;font-weight:500;cursor:pointer;margin-bottom:16px;transition:opacity 0.15s;display:flex;align-items:center;justify-content:center;gap:8px;}
+  .gen-btn:hover{opacity:0.88;}
+  .gen-btn:disabled{opacity:0.55;cursor:not-allowed;}
+  .review-card{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);border:0.5px solid var(--color-border-tertiary);padding:14px 16px;margin-bottom:16px;}
+  .review-card-header{display:flex;align-items:center;gap:8px;margin-bottom:10px;padding-bottom:10px;border-bottom:0.5px solid var(--color-border-tertiary);}
+  .review-dot{width:8px;height:8px;border-radius:50%;background:var(--hop-green);flex-shrink:0;}
+  .review-card-label{font-size:11px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.5px;}
+  .review-text-content{font-size:14px;line-height:1.7;color:var(--color-text-primary);}
+  .copy-btn{display:block;margin-top:12px;padding:7px 0;width:100%;font-size:12px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-secondary);cursor:pointer;text-align:center;}
+  .copy-btn:hover{background:var(--color-background-secondary);}
+  .divider{border:none;border-top:0.5px solid var(--color-border-tertiary);margin:4px 0 16px;}
+  .post-label{font-size:11px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.6px;margin-bottom:10px;}
+  .platform-btns{display:flex;flex-direction:column;gap:10px;}
+  .plat-btn{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:var(--border-radius-lg);border:0.5px solid var(--color-border-tertiary);background:var(--color-background-primary);cursor:pointer;text-decoration:none;transition:background 0.15s;}
+  .plat-btn:hover{background:var(--color-background-secondary);}
+  .plat-btn.highlighted{border:2px solid var(--hop-orange);}
+  .plat-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .plat-info{flex:1;}
+  .plat-name{font-size:14px;font-weight:500;color:var(--color-text-primary);}
+  .plat-sub{font-size:11px;color:var(--color-text-secondary);margin-top:2px;}
+  .arrow{font-size:13px;color:var(--color-text-secondary);}
+  .hidden{display:none;}
+  .spinner{display:inline-block;width:13px;height:13px;border:2px solid rgba(255,255,255,0.4);border-top-color:#fff;border-radius:50%;animation:spin 0.7s linear infinite;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+</style>
+
+<div class="wrap">
+  <div class="header">
+    <svg viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg">
+      <rect x="20" y="40" width="30" height="100" rx="15" fill="#F5A623"/>
+      <rect x="80" y="40" width="30" height="100" rx="15" fill="#F5A623"/>
+      <rect x="45" y="75" width="50" height="30" rx="15" fill="#F26422"/>
+      <circle cx="35" cy="50" r="10" fill="#F26422"/>
+      <circle cx="95" cy="120" r="10" fill="#F26422"/>
+      <circle cx="85" cy="90" r="10" fill="#FDB813"/>
+      <circle cx="180" cy="90" r="50" fill="#22A447"/>
+      <circle cx="180" cy="90" r="30" fill="#A3D18B"/>
+      <rect x="260" y="40" width="30" height="100" rx="15" fill="#2F3C7E"/>
+      <circle cx="300" cy="75" r="35" fill="#2F3C7E"/>
+      <circle cx="300" cy="75" r="20" fill="#6EC1D6"/>
+      <circle cx="270" cy="60" r="8" fill="#6EC1D6"/>
+      <text x="60" y="180" font-size="28" fill="#F26422" font-family="Arial" letter-spacing="8">PLAYLAND</text>
+    </svg>
+    <div class="header-text">
+      <div class="title" id="headerTitle">Leave us a review</div>
+      <div class="sub" id="headerSub">Your feedback helps other families find us</div>
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="section-label" id="lbl_lang"></div>
+    <div class="lang-row">
+      <button class="lang-pill active" onclick="selectLang(this,'EN')">EN</button>
+      <button class="lang-pill" onclick="selectLang(this,'ZH')">中文</button>
+      <button class="lang-pill" onclick="selectLang(this,'BM')">BM</button>
+    </div>
+    <div class="section-label" id="lbl_store"></div>
+    <div class="pill-row">
+      <button class="pill active" onclick="selectStore(this,'Cheras')">Cheras</button>
+      <button class="pill" onclick="selectStore(this,'Jade Hills')">Jade Hills</button>
+    </div>
+    <div class="section-label" id="lbl_rating"></div>
+    <div class="stars-row">
+      <span class="star" onclick="setRating(1)">★</span>
+      <span class="star" onclick="setRating(2)">★</span>
+      <span class="star" onclick="setRating(3)">★</span>
+      <span class="star" onclick="setRating(4)">★</span>
+      <span class="star" onclick="setRating(5)">★</span>
+    </div>
+    <div class="section-label" id="lbl_tags"></div>
+    <div class="tags-grid" id="tagsGrid"></div>
+    <div class="section-label" id="lbl_extra"></div>
+    <textarea id="extra"></textarea>
+    <button class="gen-btn" id="genBtn" onclick="generate()"></button>
+    <div class="review-card hidden" id="reviewBox">
+      <div class="review-card-header">
+        <div class="review-dot"></div>
+        <span class="review-card-label" id="reviewCardLabel"></span>
+      </div>
+      <div class="review-text-content" id="reviewText"></div>
+      <button class="copy-btn" id="copyBtn" onclick="copyText()"></button>
+    </div>
+    <div id="postSection" class="hidden">
+      <hr class="divider">
+      <div class="post-label" id="lbl_post"></div>
+      <div class="platform-btns">
+        <a class="plat-btn" href="https://www.facebook.com/hopplayland/reviews" target="_blank" rel="noopener">
+          <div class="plat-icon" style="background:#1877F2;">
+            <svg width="16" height="16" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3l-.5 3H13v6.8c4.56-.93 8-4.96 8-9.8z" fill="white"/></svg>
+          </div>
+          <div class="plat-info">
+            <div class="plat-name">Facebook</div>
+            <div class="plat-sub">@hopplayland</div>
+          </div>
+          <span class="arrow">↗</span>
+        </a>
+        <a class="plat-btn" id="g1Btn" href="https://www.google.com/search?sca_esv=e57a1abbbed76129&q=HOP+Playland+Reviews#lrd=0x31cc35fcba4868f3:0x8a8c60c9cde9872c,3,,,," target="_blank" rel="noopener">
+          <div class="plat-icon" style="background:#fff;border:0.5px solid #e0e0e0;">
+            <svg width="16" height="16" viewBox="0 0 24 24"><path d="M21.8 10.2H12v3.6h5.7c-.5 2.6-2.8 4.2-5.7 4.2-3.4 0-6.2-2.8-6.2-6.2s2.8-6.2 6.2-6.2c1.5 0 2.9.5 4 1.4l2.6-2.6C16.7 2.7 14.4 2 12 2 6.5 2 2 6.5 2 12s4.5 10 10 10c5.7 0 9.7-4 9.7-9.7 0-.7-.1-1.4-.2-2.1z" fill="#4285F4"/></svg>
+          </div>
+          <div class="plat-info">
+            <div class="plat-name">Google — Cheras</div>
+            <div class="plat-sub">HOP Playland, Cheras Selangor</div>
+          </div>
+          <span class="arrow">↗</span>
+        </a>
+        <a class="plat-btn" id="g2Btn" href="https://www.google.com/search?q=HOP+Playland#sv=CAESzQEKuQEStgEKd0FNbjMteVNmYkpnaFBGWGpwa2tsZnZDYjFtZ0Z0X0UxUC1oa0tPTzdYdDUzTkVwWC14VDhzbWMwYzNCeGk0UmM2bjBNZlhsOVJpbVgxV0wtdlJFUmpBRXdfSTFoN3hTSG9WUVVPUlpBcV9neFhOSjFpeU9CZjNzEhd5dXpoYWR2bUplcWNzZU1QNWFiT3FBaxoiQUpLTEZtTDlLUHJSSTN6NDFtRkZzd3lPQlBZZzM1ZXpMQRIEODA1MRoBMyoAMAA4AUAAGAAgxdXo0AtKAhAC" target="_blank" rel="noopener">
+          <div class="plat-icon" style="background:#fff;border:0.5px solid #e0e0e0;">
+            <svg width="16" height="16" viewBox="0 0 24 24"><path d="M21.8 10.2H12v3.6h5.7c-.5 2.6-2.8 4.2-5.7 4.2-3.4 0-6.2-2.8-6.2-6.2s2.8-6.2 6.2-6.2c1.5 0 2.9.5 4 1.4l2.6-2.6C16.7 2.7 14.4 2 12 2 6.5 2 2 6.5 2 12s4.5 10 10 10c5.7 0 9.7-4 9.7-9.7 0-.7-.1-1.4-.2-2.1z" fill="#4285F4"/></svg>
+          </div>
+          <div class="plat-info">
+            <div class="plat-name">Google — Jade Hills</div>
+            <div class="plat-sub">HOP Playland Jade Hills, Kajang</div>
+          </div>
+          <span class="arrow">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let selectedStore='Cheras',selectedLang='EN',rating=0,selectedTags=[];
+const TAGS={EN:['Kids had a blast','Clean & safe','Friendly staff','Great for all ages','Spacious','Easy parking','Good value','Will return','Highly recommend'],ZH:['孩子玩得很开心','设施干净安全','员工友善热情','适合各年龄段','空间宽敞舒适','停车方便','价格实惠','会再次光临','非常推荐'],BM:['Kanak-kanak seronok','Bersih & selamat','Kakitangan mesra','Sesuai semua umur','Ruang yang luas','Parking senang','Harga berbaloi','Akan datang lagi','Sangat disyorkan']};
+const UI={EN:{headerTitle:'Leave us a review',headerSub:'Your feedback helps other families find us',lang:'Language',store:'Select branch',rating:'Your rating',tags:'Highlights (pick any)',extra:'Anything else?',placeholder:'e.g. My kids loved the slide area…',gen:'Generate my review',copy:'Copy text',post:'Copy, then post here',reviewLabel:'Your generated review'},ZH:{headerTitle:'给我们留下评价',headerSub:'你的评价帮助更多家庭发现我们',lang:'评价语言',store:'选择门店',rating:'你的评分',tags:'选择亮点',extra:'补充说明（选填）',placeholder:'例如：孩子特别喜欢滑梯区…',gen:'生成评价内容',copy:'复制',post:'复制后，选择发布平台',reviewLabel:'生成的评价'},BM:{headerTitle:'Tinggalkan ulasan',headerSub:'Maklum balas anda membantu keluarga lain',lang:'Bahasa',store:'Pilih cawangan',rating:'Penilaian anda',tags:'Sorotan',extra:'Catatan tambahan',placeholder:'Contoh: Anak-anak suka kawasan gelongsor…',gen:'Jana ulasan saya',copy:'Salin teks',post:'Salin, kemudian hantar di sini',reviewLabel:'Ulasan anda'}};
+function renderUI(){const t=UI[selectedLang];document.getElementById('headerTitle').textContent=t.headerTitle;document.getElementById('headerSub').textContent=t.headerSub;document.getElementById('lbl_lang').textContent=t.lang;document.getElementById('lbl_store').textContent=t.store;document.getElementById('lbl_rating').textContent=t.rating;document.getElementById('lbl_tags').textContent=t.tags;document.getElementById('extra').placeholder=t.placeholder;document.getElementById('lbl_extra').textContent=t.extra;document.getElementById('genBtn').textContent=t.gen;document.getElementById('lbl_post').textContent=t.post;document.getElementById('reviewCardLabel').textContent=t.reviewLabel;const cb=document.getElementById('copyBtn');if(cb)cb.textContent=t.copy;renderTags();}
+function renderTags(){const grid=document.getElementById('tagsGrid');grid.innerHTML='';selectedTags=[];TAGS[selectedLang].forEach(tag=>{const span=document.createElement('span');span.className='tag';span.textContent=tag;span.onclick=()=>{span.classList.toggle('active');selectedTags=span.classList.contains('active')?[...selectedTags,tag]:selectedTags.filter(x=>x!==tag);};grid.appendChild(span);});}
+function selectStore(el,store){selectedStore=store;document.querySelectorAll('.pill-row .pill').forEach(p=>p.classList.remove('active'));el.classList.add('active');}
+function selectLang(el,lang){selectedLang=lang;document.querySelectorAll('.lang-pill').forEach(p=>p.classList.remove('active'));el.classList.add('active');renderUI();}
+function setRating(n){rating=n;document.querySelectorAll('.star').forEach((s,i)=>s.classList.toggle('lit',i<n));}
+function copyText(){const text=document.getElementById('reviewText').textContent;navigator.clipboard.writeText(text).catch(()=>{const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);});const btn=document.getElementById('copyBtn');btn.textContent=selectedLang==='ZH'?'已复制 ✓':selectedLang==='BM'?'Disalin ✓':'Copied ✓';setTimeout(()=>btn.textContent=UI[selectedLang].copy,2000);}
+async function generate(){if(rating===0){alert(selectedLang==='ZH'?'请先选择星级评分':selectedLang==='BM'?'Sila pilih penilaian bintang':'Please select a star rating first');return;}
+const btn=document.getElementById('genBtn');btn.innerHTML='<span class="spinner"></span>'+(selectedLang==='ZH'?'生成中…':selectedLang==='BM'?'Menjana…':'Generating…');btn.disabled=true;
+const extra=document.getElementById('extra').value.trim();const tagsStr=selectedTags.length?selectedTags.join(', '):'Overall great experience';
+const langInst={EN:'Write entirely in natural English.',ZH:'用中文写，马来西亚华人口吻。',BM:'Tulis dalam Bahasa Malaysia.'};
+const prompt=`You are a real customer writing a Google/Facebook review for HOP Playland, an indoor children's playground in Malaysia.\nBranch: HOP Playland ${selectedStore}\nRating: ${rating}/5\nHighlights: ${tagsStr}\nExtra: ${extra||'none'}\nLanguage: ${langInst[selectedLang]}\nRules: natural and genuine, 3-5 sentences, plain text only, output ONLY the review.`;
+try{const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:prompt}]})});const data=await res.json();const text=data.content?.map(c=>c.text||'').join('').trim();document.getElementById('reviewText').textContent=text||'Error. Please try again.';}catch(e){document.getElementById('reviewText').textContent='Network error. Please try again.';}
+document.getElementById('reviewBox').classList.remove('hidden');document.getElementById('postSection').classList.remove('hidden');document.getElementById('copyBtn').textContent=UI[selectedLang].copy;btn.textContent=selectedLang==='ZH'?'重新生成':selectedLang==='BM'?'Jana semula':'Regenerate';btn.disabled=false;
+document.getElementById('g1Btn').classList.toggle('highlighted',selectedStore==='Cheras');document.getElementById('g2Btn').classList.toggle('highlighted',selectedStore==='Jade Hills');}
+renderUI();
+</script>
