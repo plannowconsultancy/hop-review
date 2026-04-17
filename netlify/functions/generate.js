@@ -1,5 +1,16 @@
 export async function handler(event) {
-const { L, R, H, E, Lang } = JSON.parse(event.body);
+let body = {};
+
+try {
+  body = JSON.parse(event.body || "{}");
+} catch (e) {
+  return {
+    statusCode: 400,
+    body: JSON.stringify({ error: "Invalid input" })
+  };
+}
+
+const { L, R, H, E, Lang } = body;
 
 const prompt = `L:${L}
 R:${R}
